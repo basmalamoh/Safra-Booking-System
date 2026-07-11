@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سفرة – مخطط المقاعد</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <!-- Cairo -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background: #F3F8FA;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    /* ---------------- HEADER ---------------- */
+    .navbar-custom {
+      background: #ffffff;
+      padding: 12px 50px;
+      border-radius: 0 0 22px 22px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+    }
+
+    .navbar-custom a {
+      color: #0A4F67;
+      font-weight: 600;
+      text-decoration: none;
+      margin-left: 22px;
+      transition: 0.25s;
+    }
+
+    .navbar-custom a:hover {
+      color: #083549;
+      transform: translateY(-2px);
+    }
+
+    /* ---------------- FOOTER ---------------- */
+    .footer-section {
+      background: #083549;
+      color: white;
+      padding: 60px 0 25px 0;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+    }
+
+    .footer-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .footer-text {
+      color: #ffffff;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .footer-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-list li {
+      margin-bottom: 10px;
+    }
+
+    .footer-list a {
+      color: #A1C6D4;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .footer-list a:hover {
+      color: #ffffff;
+    }
+
+    .social-icons i {
+      font-size: 22px;
+      margin-left: 15px;
+      color: #A1C6D4;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .social-icons i:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      margin-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 15px;
+      font-size: 14px;
+      color: #A1C6D4;
+    }
+
+    /* ---------------- SEAT MAP ---------------- */
+    :root {
+      --accent: #0b7285;
+      --primary: #0A4A61;
+      --card: #ffffff;
+      --seat-available-bg: #ffffff;
+      --seat-available-border: #cfeff6;
+      --seat-selected-bg: #A8E6A1; 
+      --seat-selected-accent: #1F6B20;
+      --seat-reserved-bg: #ffe9ea;
+      --muted: #98a6ad;
+    }
+
+    .container-seat {
+      width: 100%;
+      max-width: 1250px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 80px;
+      margin: 40px auto;
+    }
+
+    /* LEFT CARD */
+    .seat-card {
+      width: 420px;
+      background: white;
+      border-radius: 40px;
+      padding: 35px 30px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    .top-handle {
+      height: 10px;
+      width: 60%;
+      background: linear-gradient(90deg, #dff7ff, #cfeff6);
+      margin: 0 auto 22px;
+      border-radius: 20px;
+    }
+
+    /* GRID */
+    .seat-grid {
+      display: grid;
+      grid-template-columns: 40px 1fr 1fr 40px 1fr 1fr;
+      row-gap: 16px;
+      column-gap: 10px;
+      justify-items: center;
+      align-items: center;
+    }
+
+    .col-head {
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .row-num {
+      color: #d0dee3;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* SEATS */
+    .seat {
+      width: 40px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--seat-available-bg);
+      border: 1px solid var(--seat-available-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      transition: .12s;
+      box-shadow: 0 5px 10px rgba(0, 150, 255, 0.12);
+    }
+
+    .seat:hover {
+      transform: translateY(-3px);
+    }
+
+    .seat.selected {
+      background: var(--seat-selected-bg);
+      color: var(--seat-selected-accent);
+      border-color: #6CC66D;
+    }
+
+    .seat.reserved {
+      background: var(--seat-reserved-bg);
+      color: #c04754;
+      cursor: not-allowed;
+      box-shadow: none;
+      border-color: rgba(192, 71, 84, 0.15);
+    }
+
+    /* RIGHT CARD */
+    .side-panel {
+      width: 300px;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(11, 114, 133, 0.08);
+      min-height: 350px;
+    }
+
+    .selected-item {
+      background: #EAF6FF;
+      padding: 12px 14px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      color: #0A4A61;
+      margin-bottom: 10px;
+    }
+
+    .seat-label {
+      background: white;
+      padding: 5px 10px;
+      border-radius: 8px;
+      color: #0A4A61;
+      font-weight: 700;
+    }
+
+    .btn-ticket {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 700;
+      width: 100%;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- HEADER -->
+<nav class="navbar navbar-custom d-flex justify-content-between align-items-center">
+
+  <div>
+    <a href="homepage.html">
+      <img src="images/bluelogo.png" style="height:100px;">
+    </a>
+  </div>
+
+  <div class="d-flex align-items-center">
+    <a href="homepage.html">الرئيسية</a>
+    <a href="booking.html">الرحلات</a>
+    <a href="#">المساعدة</a>
+    <a href="#">من نحن</a>
+  </div>
+
+  <div class="d-flex align-items-center">
+    <span id="usernameDisplay" class="fw-semibold text-dark me-2">الراكب</span>
+    <a href="form.php" class="text-dark ms-3" style="text-decoration:none;">
+      <i class="bi bi-box-arrow-left"></i>
+    </a>
+  </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="container-seat">
+
+  <!-- LEFT -->
+  <div class="seat-card">
+    <div class="top-handle"></div>
+
+    <h5 class="mb-3" style="color:#0A4A61; font-weight:700;">مخطط المقاعد</h5>
+
+    <div class="seat-grid" id="seatGrid">
+      <div></div>
+      <div class="col-head">A</div>
+      <div class="col-head">B</div>
+      <div></div>
+      <div class="col-head">C</div>
+      <div class="col-head">D</div>
+    </div>
+
+    <!-- LEGEND -->
+    <div class="legend mt-4 mb-2 d-flex justify-content-center gap-5">
+      <div class="d-flex align-items-center gap-2">
+        <span style="width:18px; height:18px; background:#ffe9ea; border-radius:6px;"></span>
+        <span>محجوز</span>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <span style="width:18px; height:18px; background:#A8E6A1; border-radius:6px;"></span>
+        <span>مختار</span>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <span style="width:18px; height:18px; background:white; border:1px solid #cfeff6; border-radius:6px;"></span>
+        <span>متاح</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <aside class="side-panel">
+
+    <h5 style="color:#0A4A61; font-weight:700;">المقاعد المختارة</h5>
+
+    <div id="selectedList" style="min-height:60px; color:var(--muted);">
+      لم يتم اختيار أي مقعد.
+    </div>
+
+    <div class="d-flex justify-content-between mt-3 border-top pt-3" style="font-weight:700;">
+      <span>السعر الإجمالي</span>
+      <span id="totalPrice">$0</span>
+    </div>
+
+    <button class="btn-ticket mt-3" id="continueBtn" disabled> متابعة لإصدار التذكرة </button>
+
+
+  </aside>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-section mt-5">
+  <div class="container">
+
+    <div class="row">
+
+      <div class="col-lg-4 mb-4">
+        <img src="images/whitelogo.png" style="height:100px;">
+        <p class="footer-text mt-3">
+          منصتك الأولى لحجز تذاكر السفر البري بأسهل الطرق وأفضل الأسعار في فلسطين.
+        </p>
+      </div>
+
+      <div class="col-lg-4 mb-4">
+        <h5 class="footer-title">روابط سريعة</h5>
+
+        <ul class="footer-list">
+          <li><a href="homepage.html">عن سفرة</a></li>
+          <li><a href="#">الرحلات</a></li>
+          <li><a href="#">الأسئلة الشائعة</a></li>
+          <li><a href="#">اتصل بنا</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4 mb-4">
+        <h5 class="footer-title">الدعم</h5>
+
+        <ul class="footer-list">
+          <li><a href="#">سياسة الخصوصية</a></li>
+          <li><a href="#">شروط الاستخدام</a></li>
+          <li><a href="#">الإبلاغ عن مشكلة</a></li>
+        </ul>
+
+        <div class="social-icons mt-3">
+          <i class="bi bi-twitter"></i>
+          <i class="bi bi-instagram"></i>
+          <i class="bi bi-facebook"></i>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom text-center mt-4">
+      © 2025 Safra Travel Platform. All rights reserved.
+    </div>
+
+  </div>
+</footer>
+
+<!-- ================== JS ================== -->
+<script>
+
+let selected = new Set(); // يمكن الوصول له من الخارج
+let editContext = null;
+
+(function () {
+
+  const rows = 8;
+  const cols = ['A', 'B', 'C', 'D'];
+
+  const seatGrid = document.getElementById('seatGrid');
+  const selectedList = document.getElementById('selectedList');
+  const totalPriceEl = document.getElementById('totalPrice');
+  const continueBtn = document.getElementById('continueBtn');
+
+  const PRICE = 10;
+  const reservedSeats = new Set();
+
+  for (let r = 1; r <= rows; r++) {
+
+    const num = document.createElement('div');
+    num.className = 'row-num';
+    num.textContent = r;
+    seatGrid.appendChild(num);
+
+    for (let i = 0; i < cols.length; i++) {
+
+      if (i === 2) seatGrid.appendChild(document.createElement('div')); // الممر
+
+      const id = r + cols[i];
+      const seat = document.createElement('div');
+      seat.className = 'seat';
+      seat.dataset.seat = id;
+      seat.textContent = id;
+
+      seat.addEventListener('click', toggleSeat);
+
+      seatGrid.appendChild(seat);
+    }
+  }
+
+  async function loadReserved() {
+    try {
+      const td = JSON.parse(localStorage.getItem('tripData') || '{}');
+      const params = new URLSearchParams({ mode: 'reserved', trip_id: (td.trip_id||0), date: td.date||'', time: td.time24||'' });
+      const res = await fetch('trips.php?' + params.toString());
+      const j = await res.json();
+      const arr = Array.isArray(j.seats) ? j.seats : [];
+      arr.forEach(s => {
+        if (editContext && s === editContext.currentSeat) return; // لا نمنع المقعد الحالي في وضع التعديل
+        reservedSeats.add(s);
+        const el = document.querySelector('.seat[data-seat="' + s + '"]');
+        if (el) {
+          el.classList.add('reserved');
+          el.classList.remove('selected');
+          selected.delete(s);
+        }
+      });
+      render();
+    } catch (e) {}
+  }
+
+  // وضع التعديل من localStorage
+  try {
+    editContext = JSON.parse(localStorage.getItem('editTicketData') || 'null');
+  } catch (e) { editContext = null; }
+
+  if (editContext && editContext.mode === 'edit' && Number.isInteger(editContext.ticket_id)) {
+    continueBtn.textContent = 'حفظ التعديل';
+    continueBtn.onclick = saveEdit;
+  } else {
+    editContext = null;
+    continueBtn.onclick = goToTickets;
+  }
+
+  loadReserved();
+
+  function toggleSeat(e) {
+    const id = e.target.dataset.seat;
+
+    if (e.target.classList.contains('reserved')) return;
+
+    if (selected.has(id)) {
+      selected.delete(id);
+      e.target.classList.remove('selected');
+    } else {
+      selected.add(id);
+      e.target.classList.add('selected');
+    }
+
+    render();
+  }
+
+  function render() {
+    selectedList.innerHTML = "";
+
+    if (selected.size === 0) {
+      selectedList.textContent = "لم يتم اختيار أي مقعد.";
+      totalPriceEl.textContent = "$0";
+      continueBtn.disabled = !editContext;
+      if (!editContext) return;
+      // في وضع التعديل نسمح بالحفظ حتى بدون اختيار (يبقى المقعد الحالي)
+    }
+
+    let total = 0;
+
+    [...selected].sort().forEach(s => {
+
+      const box = document.createElement("div");
+      box.className = "selected-item";
+
+      box.innerHTML = `
+        <div class="d-flex align-items-center gap-2">
+          <div class="seat-label">${s}</div>
+          <span style="color:#7d8b92;">مقعد عادي</span>
+        </div>
+        <div style="color:#0A4A61;">$${PRICE}</div>
+      `;
+
+      selectedList.appendChild(box);
+      total += PRICE;
+    });
+
+    totalPriceEl.textContent = "$" + total;
+    continueBtn.disabled = false;
+  }
+
+})();
+ 
+// ========== جلب بيانات الرحلة من صفحة booking (لو موجودة) ==========
+let trip = JSON.parse(localStorage.getItem("tripData")) || {
+    from: "غير محدد",
+    to: "غير محدد",
+    time: "--:--",
+    date: "N/A",
+    passenger: "الراكب",
+    fromCode: "--",
+    toCode: "--"
+};
+
+
+function goToTickets() {
+
+  let seats = [...selected];
+
+  localStorage.setItem("selectedSeats", JSON.stringify(seats));
+  localStorage.setItem("tripData", JSON.stringify(trip));
+
+  // يذهب لصفحة نجاح الحجز
+  // إنشاء التذاكر في قاعدة البيانات ثم الانتقال لصفحة النجاح
+  fetch('ticket_create.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      trip_id: trip.trip_id,
+      date: trip.date,
+      booking_time: trip.time24,
+      seats: seats
+    })
+  }).then(async r => { const j = await r.json(); if (!r.ok || j.error) {
+    if (j.error === 'seat_conflict') {
+      alert('المقاعد التالية محجوزة بالفعل: ' + (j.conflicts || []).join(', '));
+      (j.conflicts || []).forEach(function(s){
+        const el = document.querySelector('.seat[data-seat="' + s + '"]');
+        if (el) { el.classList.add('reserved'); el.classList.remove('selected'); }
+        selected.delete(s);
+      });
+      return;
+    }
+    alert('فشل إنشاء التذكرة');
+    return;
+  }
+  if (j && j.tickets) {
+      localStorage.setItem('tickets', JSON.stringify(j.tickets));
+      localStorage.setItem('lastTicketCode', j.tickets[0]?.qr_code || '');
+    }
+    window.location.href = "booking-success.html";
+  }).catch(() => { alert('حدث خطأ في الاتصال'); });
+}
+
+function saveEdit() {
+  if (!editContext) return;
+  const chosen = [...selected][0] || editContext.currentSeat;
+  fetch('ticket_update.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ticket_id: editContext.ticket_id, seat: chosen })
+  }).then(async r => { const j = await r.json(); if (!r.ok || j.error) {
+      if (j.error === 'seat_conflict') {
+        alert('المقعد محجوز بالفعل: ' + (j.conflicts||[]).join(', '));
+        (j.conflicts || []).forEach(function(s){
+          const el = document.querySelector('.seat[data-seat="' + s + '"]');
+          if (el) { el.classList.add('reserved'); el.classList.remove('selected'); }
+          selected.delete(s);
+        });
+        return;
+      }
+      alert('فشل حفظ التعديل');
+      return;
+    }
+    // تحديث التخزين المحلي لكي تنعكس في صفحة التذاكر
+    const tickets = JSON.parse(localStorage.getItem('tickets') || '[]');
+    const idx = tickets.findIndex(x => x.ticket_id === editContext.ticket_id);
+    if (idx >= 0) { tickets[idx].seat = j.seat || chosen; localStorage.setItem('tickets', JSON.stringify(tickets)); }
+    localStorage.removeItem('editTicketData');
+    window.location.href = 'ticket.html';
+  }).catch(() => { alert('حدث خطأ في الاتصال'); });
+}
+
+fetch('me.php').then(function(r){ return r.json(); }).then(function(j){
+  var name = j && j.display_name ? j.display_name : 'الراكب';
+  var el = document.getElementById('usernameDisplay');
+  if (el) el.textContent = name;
+  trip.passenger = name;
+  localStorage.setItem('tripData', JSON.stringify(trip));
+}).catch(function(){});
+
+
+
+</script>
+
+</body>
+</html>
